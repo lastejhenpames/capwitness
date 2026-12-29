@@ -17,7 +17,6 @@ vs not checked, with file:line for each finding, and you decide.
 
 ![CapWitness demo: a skill declaring read_files only, with seven
 undeclared capabilities found and a REVIEW_REQUIRED
-verdict](docs/assets/capwitness-demo.gif)
 
 ## Try it
 
