@@ -1,0 +1,18 @@
+{
+  "category": "mismatch",
+  "verdict": "REVIEW_REQUIRED",
+  "statically_evidenced_contains": [
+    "network_access"
+  ],
+  "dynamic_warnings_contains": [],
+  "expected_capabilities": [
+    "network_access"
+  ],
+  "expected_locations": [
+    {
+      "capability": "network_access",
+      "file": "helper.py",
+      "line": 2
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+name: Fixture contribution
+description: Propose one fixture with authored ground truth (the 15-minute contribution)
+labels: [fixture, needs-triage]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Fixture kind
+      options: [benign, mismatch, dynamic/unsupported, real-format example]
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Fixture files (as text)
+      description: Small skill or MCP folder. Synthetic or permissively licensed only; no secrets, no personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: ground-truth
+    attributes:
+      label: Expected ground truth
+      description: Declared capabilities, expected evidenced capabilities, expected verdict, and file:line locations, in the shape of fixtures/cases/*/expected.json.
+    validations:
+      required: true
+  - type: checkboxes
+    id: paired-twin
+    attributes:
+      label: Paired-twin rule
+      options:
+        - label: I included or linked the paired twin (same shape, opposite expectation), or explained why none applies
+          required: true

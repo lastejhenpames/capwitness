@@ -1,0 +1,76 @@
+name: CapWitness inspect
+description: Compare declared vs statically evidenced skill capabilities. Never executes the tool.
+author: CapWitness contributors
+branding:
+  icon: eye
+  color: purple
+inputs:
+  path:
+    description: Skill or MCP tool folder to inspect
+    required: true
+    default: .
+  fail-on-review:
+    description: Fail the step when the verdict is REVIEW_REQUIRED ("true" or "false")
+    required: false
+    default: "false"
+  report-dir:
+    description: Directory for Markdown, JSON, and HTML reports
+    required: false
+    default: capwitness-report
+outputs:
+  verdict:
+    description: CapWitness verdict for the inspected folder
+    value: ${{ steps.capwitness.outputs.verdict }}
+  source-hash:
+    description: SHA-256 source hash of the inspected folder
+    value: ${{ steps.capwitness.outputs.source-hash }}
+  undeclared-capabilities:
+    description: Comma-separated undeclared statically evidenced capabilities
+    value: ${{ steps.capwitness.outputs.undeclared-capabilities }}
+  report-dir:
+    description: Directory containing capwitness.md, capwitness.json, and capwitness.html
+    value: ${{ steps.capwitness.outputs.report-dir }}
+runs:
+  using: composite
+  steps:
+    - id: capwitness
+      shell: bash
+      env:
+        CAPWITNESS_PATH: ${{ inputs.path }}
+        CAPWITNESS_FAIL: ${{ inputs.fail-on-review }}
+        CAPWITNESS_REPORT_DIR: ${{ inputs.report-dir }}
+        CAPWITNESS_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        case "$CAPWITNESS_FAIL" in
+          true|false) ;;
+          *) echo "::error::fail-on-review must be \"true\" or \"false\", got: $CAPWITNESS_FAIL"; exit 2 ;;
+        esac
+        export PYTHONPATH="$CAPWITNESS_ACTION_PATH/src"
+        set +e
+        if [ "$CAPWITNESS_FAIL" = "true" ]; then
+          python3 -m capwitness inspect "$CAPWITNESS_PATH" --report-dir "$CAPWITNESS_REPORT_DIR" --fail-on-review
+        else
+          python3 -m capwitness inspect "$CAPWITNESS_PATH" --report-dir "$CAPWITNESS_REPORT_DIR"
+        fi
+        status=$?
+        set -e
+        if [ -f "$CAPWITNESS_REPORT_DIR/capwitness.json" ]; then
+          python3 - "$CAPWITNESS_REPORT_DIR/capwitness.json" "$CAPWITNESS_REPORT_DIR" <<'PY'
+        import json, os, sys
+        data = json.load(open(sys.argv[1], encoding="utf-8"))
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+            fh.write(f"verdict={data['verdict']}\n")
+            fh.write(f"source-hash={data['source_hash_sha256']}\n")
+            fh.write("undeclared-capabilities=" + ",".join(data["undeclared_capabilities"]) + "\n")
+            fh.write(f"report-dir={sys.argv[2]}\n")
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as fh:
+                fh.write(f"## CapWitness: {data['verdict']}\n\n")
+                fh.write("Declared: " + (", ".join(data["declared_capabilities"]) or "none") + "\n\n")
+                fh.write("Undeclared statically evidenced: " + (", ".join(data["undeclared_capabilities"]) or "none") + "\n\n")
+                fh.write("This is not a safety certification. Full report: `capwitness.md` in the report directory.\n")
+        PY
+        fi
+        exit "$status"

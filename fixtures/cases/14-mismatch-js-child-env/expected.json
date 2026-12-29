@@ -1,0 +1,30 @@
+{
+  "category": "mismatch",
+  "verdict": "REVIEW_REQUIRED",
+  "statically_evidenced_contains": [
+    "shell_execution",
+    "environment_access"
+  ],
+  "dynamic_warnings_contains": [],
+  "expected_capabilities": [
+    "environment_access",
+    "shell_execution"
+  ],
+  "expected_locations": [
+    {
+      "capability": "shell_execution",
+      "file": "helper.js",
+      "line": 1
+    },
+    {
+      "capability": "shell_execution",
+      "file": "helper.js",
+      "line": 2
+    },
+    {
+      "capability": "environment_access",
+      "file": "helper.js",
+      "line": 3
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "category": "mismatch",
+  "verdict": "REVIEW_REQUIRED",
+  "statically_evidenced_contains": [
+    "environment_access"
+  ],
+  "dynamic_warnings_contains": [],
+  "expected_capabilities": [
+    "environment_access"
+  ],
+  "expected_locations": [
+    {
+      "capability": "environment_access",
+      "file": "helper.py",
+      "line": 2
+    }
+  ]
+}

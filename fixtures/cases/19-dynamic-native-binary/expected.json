@@ -1,0 +1,8 @@
+{
+  "category": "dynamic",
+  "verdict": "UNSUPPORTED_OR_INCOMPLETE_ANALYSIS",
+  "statically_evidenced_contains": [],
+  "dynamic_warnings_contains": [],
+  "expected_capabilities": [],
+  "expected_locations": []
+}

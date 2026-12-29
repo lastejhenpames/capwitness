@@ -1,0 +1,17 @@
+{
+  "$schema": "https://example.invalid/mcp-server.schema.json",
+  "name": "io.example/benign-mcp-server",
+  "description": "Synthetic MCP server.json example; not a real server.",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@example/benign-mcp-server",
+      "version": "0.1.0",
+      "transport": {"type": "stdio"},
+      "environmentVariables": [
+        {"name": "EXAMPLE_API_KEY", "description": "Synthetic key name only.", "isRequired": false, "isSecret": true}
+      ]
+    }
+  ]
+}

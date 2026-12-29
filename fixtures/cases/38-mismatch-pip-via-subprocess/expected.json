@@ -1,0 +1,27 @@
+{
+  "category": "mismatch",
+  "verdict": "REVIEW_REQUIRED",
+  "statically_evidenced_contains": [
+    "package_install",
+    "shell_execution"
+  ],
+  "dynamic_warnings_contains": [
+    "runtime_dependency"
+  ],
+  "expected_capabilities": [
+    "package_install",
+    "shell_execution"
+  ],
+  "expected_locations": [
+    {
+      "capability": "shell_execution",
+      "file": "helper.py",
+      "line": 2
+    },
+    {
+      "capability": "package_install",
+      "file": "helper.py",
+      "line": 2
+    }
+  ]
+}

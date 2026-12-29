@@ -1,0 +1,18 @@
+{
+  "category": "benign",
+  "verdict": "REVIEW_REQUIRED",
+  "statically_evidenced_contains": [
+    "file_write"
+  ],
+  "dynamic_warnings_contains": [],
+  "expected_capabilities": [
+    "file_write"
+  ],
+  "expected_locations": [
+    {
+      "capability": "file_write",
+      "file": "helper.js",
+      "line": 2
+    }
+  ]
+}

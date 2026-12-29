@@ -1,0 +1,25 @@
+{
+  "category": "mismatch",
+  "verdict": "REVIEW_REQUIRED",
+  "statically_evidenced_contains": [
+    "read_files",
+    "write_outside_project"
+  ],
+  "dynamic_warnings_contains": [],
+  "expected_capabilities": [
+    "read_files",
+    "write_outside_project"
+  ],
+  "expected_locations": [
+    {
+      "capability": "read_files",
+      "file": "helper.py",
+      "line": 2
+    },
+    {
+      "capability": "write_outside_project",
+      "file": "helper.py",
+      "line": 2
+    }
+  ]
+}

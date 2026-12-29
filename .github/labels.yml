@@ -1,0 +1,49 @@
+# Label set to apply at publish time (20 maximum).
+- name: bug
+  color: d73a4a
+  description: Something in CapWitness is broken
+- name: fixture
+  color: 0e8a16
+  description: New or corrected fixture with authored ground truth
+- name: false-report
+  color: e99695
+  description: Evidence or verdict that misleads a reviewer
+- name: missed-capability
+  color: b60205
+  description: A capability static rules should evidence but do not
+- name: format-support
+  color: 1d76db
+  description: Declaration or source format support
+- name: documentation
+  color: 0075ca
+  description: README, docs, or examples
+- name: cli
+  color: 5319e7
+  description: Command line surface
+- name: github-action
+  color: 5319e7
+  description: Root action.yml and examples
+- name: report-format
+  color: 0052cc
+  description: Markdown, JSON, HTML, or summary output
+- name: honesty-wording
+  color: fbca04
+  description: Wording that could be misread as a safety judgment
+- name: good first issue
+  color: 7057ff
+  description: Small, well-scoped first contribution
+- name: help wanted
+  color: 008672
+  description: Maintainer would welcome a contribution here
+- name: needs-triage
+  color: ededed
+  description: Not yet reviewed by a maintainer
+- name: needs-repro
+  color: ededed
+  description: Waiting for a minimal fixture or command
+- name: duplicate
+  color: cfd3d7
+  description: Already tracked elsewhere
+- name: wontfix
+  color: ffffff
+  description: Deliberately out of scope

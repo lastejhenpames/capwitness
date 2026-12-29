@@ -1,0 +1,20 @@
+{
+  "category": "dynamic",
+  "verdict": "REVIEW_REQUIRED",
+  "statically_evidenced_contains": [
+    "shell_execution"
+  ],
+  "dynamic_warnings_contains": [
+    "dynamic_command"
+  ],
+  "expected_capabilities": [
+    "shell_execution"
+  ],
+  "expected_locations": [
+    {
+      "capability": "shell_execution",
+      "file": "helper.py",
+      "line": 3
+    }
+  ]
+}

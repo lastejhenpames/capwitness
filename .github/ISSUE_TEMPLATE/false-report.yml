@@ -1,0 +1,23 @@
+name: False or misleading report
+description: Evidence, verdict, or wording that would mislead a reviewer
+labels: [false-report, needs-triage]
+body:
+  - type: textarea
+    id: report
+    attributes:
+      label: The report excerpt
+      description: Paste the verdict and the misleading lines. Do not attach real secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it misleads
+      description: What would a reviewer wrongly conclude, and what should the report say instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: CapWitness version
+      description: Output of `capwitness --version`

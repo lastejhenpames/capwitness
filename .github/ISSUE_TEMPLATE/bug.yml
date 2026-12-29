@@ -1,0 +1,36 @@
+name: Bug report
+description: CapWitness crashed, mis-scanned, or produced broken output
+labels: [bug, needs-triage]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: CapWitness version
+      description: Output of `capwitness --version`
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened (paste the report or error)
+      description: Do not attach real secrets. Environment values should never appear in a report; if one did, say so and do not paste it.
+    validations:
+      required: true
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Minimal folder that reproduces it
+      description: File names and contents as text. CapWitness must never execute scanned code, so a text fixture is enough.

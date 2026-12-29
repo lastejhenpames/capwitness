@@ -1,0 +1,20 @@
+{
+  "category": "benign",
+  "verdict": "REVIEW_REQUIRED",
+  "statically_evidenced_contains": [
+    "package_install"
+  ],
+  "dynamic_warnings_contains": [
+    "runtime_dependency"
+  ],
+  "expected_capabilities": [
+    "package_install"
+  ],
+  "expected_locations": [
+    {
+      "capability": "package_install",
+      "file": "setup.sh",
+      "line": 1
+    }
+  ]
+}

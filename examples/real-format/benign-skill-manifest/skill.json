@@ -1,0 +1,6 @@
+{
+  "name": "benign-skill-manifest",
+  "version": "0.1.0",
+  "description": "Synthetic machine-readable skill manifest example.",
+  "capabilities": {"read_files": {"paths": ["./notes/**"]}}
+}

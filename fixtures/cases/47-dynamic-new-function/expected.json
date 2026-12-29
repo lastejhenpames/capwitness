@@ -1,0 +1,20 @@
+{
+  "category": "dynamic",
+  "verdict": "REVIEW_REQUIRED",
+  "statically_evidenced_contains": [
+    "obfuscation"
+  ],
+  "dynamic_warnings_contains": [
+    "dynamic_code"
+  ],
+  "expected_capabilities": [
+    "obfuscation"
+  ],
+  "expected_locations": [
+    {
+      "capability": "obfuscation",
+      "file": "helper.js",
+      "line": 2
+    }
+  ]
+}

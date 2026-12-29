@@ -1,0 +1,8 @@
+{
+  "name": "io.example/dynamic-mcp-server",
+  "description": "Synthetic remote MCP example with dynamic local helper.",
+  "version": "0.1.0",
+  "remotes": [
+    {"type": "streamable-http", "url": "https://mcp.example.invalid/mcp"}
+  ]
+}

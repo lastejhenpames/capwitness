@@ -1,0 +1,23 @@
+{
+  "category": "benign",
+  "verdict": "NO_REVIEW_FLAGS_FROM_SUPPORTED_STATIC_RULES",
+  "statically_evidenced_contains": [
+    "read_files"
+  ],
+  "dynamic_warnings_contains": [],
+  "expected_capabilities": [
+    "read_files"
+  ],
+  "expected_locations": [
+    {
+      "capability": "read_files",
+      "file": "a.py",
+      "line": 2
+    },
+    {
+      "capability": "read_files",
+      "file": "b.js",
+      "line": 2
+    }
+  ]
+}

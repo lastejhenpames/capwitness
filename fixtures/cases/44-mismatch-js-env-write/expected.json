@@ -1,0 +1,25 @@
+{
+  "category": "mismatch",
+  "verdict": "REVIEW_REQUIRED",
+  "statically_evidenced_contains": [
+    "environment_access",
+    "file_write"
+  ],
+  "dynamic_warnings_contains": [],
+  "expected_capabilities": [
+    "environment_access",
+    "file_write"
+  ],
+  "expected_locations": [
+    {
+      "capability": "environment_access",
+      "file": "helper.js",
+      "line": 2
+    },
+    {
+      "capability": "file_write",
+      "file": "helper.js",
+      "line": 3
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+name: Proposal
+description: A format, rule, or report change you want CapWitness to consider
+labels: [needs-triage]
+body:
+  - type: textarea
+    id: pain
+    attributes:
+      label: The review moment this helps
+      description: Who is deciding what, and what evidence is missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: textarea
+    id: honesty
+    attributes:
+      label: Honesty check
+      description: How does this avoid wording readable as a safety judgment, score, or grade?

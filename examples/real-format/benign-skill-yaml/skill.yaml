@@ -1,0 +1,8 @@
+name: benign-skill-yaml
+version: 0.1.0
+description: Synthetic skill.yaml example.
+capabilities:
+  - read_files
+allowed-tools:
+  - Read
+  - Grep
