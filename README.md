@@ -15,9 +15,6 @@ payloads). It never runs, imports, or installs the tool it scans.
 It does not call anything safe or malicious. You get declared vs found
 vs not checked, with file:line for each finding, and you decide.
 
-![CapWitness demo: a skill declaring read_files only, with seven
-undeclared capabilities found and a REVIEW_REQUIRED
-
 ## Try it
 
 ```bash
